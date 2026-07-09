@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  a{color:#C4562F;text-decoration:none;}
+  a:hover{color:#A5431F;}
+  input,textarea,button{font-family:inherit;}
+  input:focus,textarea:focus{outline:none;border-color:#C4562F!important;}
+  textarea{resize:none;}
+  ::placeholder{color:#B3A896;}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:#E0D3BE;border-radius:8px;}
+  @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.99);}to{opacity:1;transform:none;}}
+</style>
+</helmet>
+<div style="min-height:100vh; font-family:'Space Grotesk', system-ui, sans-serif; background:#F2EADB; color:#2A2320; -webkit-font-smoothing:antialiased;">
+
+  <!-- ============ LOGIN ============ -->
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Login" style="min-height:100vh; display:grid; grid-template-columns:1.1fr 1fr;">
+      <div style="background:#C4562F; color:#F7EEDF; padding:56px 60px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.32em; text-transform:uppercase; opacity:.82;">SOCIAL &nbsp;/&nbsp; V1.0</div>
+        <div style="position:relative; z-index:2;">
+          <div style="font-size:92px; font-weight:700; line-height:.92; letter-spacing:-.035em;">EMBER</div>
+          <div style="font-size:23px; max-width:400px; margin-top:22px; line-height:1.42; opacity:.94;">The warm little corner of the internet where your people actually show up.</div>
+        </div>
+        <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.24em; opacity:.66;">© 2026 — MADE FOR HUMANS</div>
+        <div style="position:absolute; right:-120px; bottom:-120px; width:360px; height:360px; border-radius:50%; border:28px solid rgba(247,238,223,.12);"></div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; padding:48px 40px;">
+        <div style="width:100%; max-width:392px;">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.28em; color:#C4562F; margin-bottom:18px;">// LOG IN</div>
+          <h1 style="font-size:44px; font-weight:700; letter-spacing:-.03em; margin:0 0 6px;">Welcome back.</h1>
+          <p style="font-size:16px; color:#8C8073; margin:0 0 34px;">Pick up right where you left off.</p>
+
+          <label style="display:block; margin-bottom:18px;">
+            <span style="display:block; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.18em; color:#8C8073; margin-bottom:8px;">EMAIL</span>
+            <input type="email" value="{{ loginEmail }}" onChange="{{ onLoginEmail }}" placeholder="you@email.com" style="width:100%; background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:13px; padding:15px 16px; font-size:16px; color:#2A2320;">
+          </label>
+          <label style="display:block; margin-bottom:26px;">
+            <span style="display:block; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.18em; color:#8C8073; margin-bottom:8px;">PASSWORD</span>
+            <input type="password" value="{{ loginPass }}" onChange="{{ onLoginPass }}" placeholder="••••••••" style="width:100%; background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:13px; padding:15px 16px; font-size:16px; color:#2A2320;">
+          </label>
+
+          <sc-if value="{{ hasLoginError }}">
+            <div style="font-family:'JetBrains Mono', monospace; font-size:12px; color:#B5484B; margin-bottom:16px; letter-spacing:0.04em;">! {{ loginError }}</div>
+          </sc-if>
+
+          <button onClick="{{ doLogin }}" style="width:100%; background:#C4562F; color:#F7EEDF; border:none; border-radius:13px; padding:16px; font-size:16px; font-weight:600; cursor:pointer; letter-spacing:.01em;" style-hover="background:#A5431F;">Log in →</button>
+
+          <div style="font-size:15px; color:#8C8073; margin-top:24px; text-align:center;">New to Ember? <a href="#" onClick="{{ goSignup }}" style="font-weight:600;">Create an account</a></div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.16em; color:#B3A896; margin-top:30px; text-align:center;">DEMO · ANY EMAIL + PASSWORD WORKS</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ SIGN UP ============ -->
+  <sc-if value="{{ isSignup }}">
+    <div data-screen-label="Sign up" style="min-height:100vh; display:grid; grid-template-columns:1.1fr 1fr;">
+      <div style="background:#2A2320; color:#F7EEDF; padding:56px 60px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.32em; text-transform:uppercase; opacity:.6;">JOIN &nbsp;/&nbsp; FREE FOREVER</div>
+        <div style="position:relative; z-index:2;">
+          <div style="font-size:92px; font-weight:700; line-height:.92; letter-spacing:-.035em; color:#C4562F;">EMBER</div>
+          <div style="font-size:23px; max-width:400px; margin-top:22px; line-height:1.42; opacity:.9;">No ads. No infinite scroll traps. Just the handful of people you actually like.</div>
+        </div>
+        <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.24em; opacity:.5;">© 2026 — MADE FOR HUMANS</div>
+        <div style="position:absolute; right:-120px; top:-120px; width:340px; height:340px; border-radius:50%; border:24px solid rgba(196,86,47,.18);"></div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; padding:48px 40px;">
+        <div style="width:100%; max-width:392px;">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.28em; color:#C4562F; margin-bottom:18px;">// CREATE ACCOUNT</div>
+          <h1 style="font-size:44px; font-weight:700; letter-spacing:-.03em; margin:0 0 6px;">Get started.</h1>
+          <p style="font-size:16px; color:#8C8073; margin:0 0 34px;">Takes about twenty seconds.</p>
+
+          <label style="display:block; margin-bottom:18px;">
+            <span style="display:block; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.18em; color:#8C8073; margin-bottom:8px;">NAME</span>
+            <input type="text" value="{{ suName }}" onChange="{{ onSuName }}" placeholder="Your name" style="width:100%; background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:13px; padding:15px 16px; font-size:16px; color:#2A2320;">
+          </label>
+          <label style="display:block; margin-bottom:18px;">
+            <span style="display:block; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.18em; color:#8C8073; margin-bottom:8px;">EMAIL</span>
+            <input type="email" value="{{ suEmail }}" onChange="{{ onSuEmail }}" placeholder="you@email.com" style="width:100%; background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:13px; padding:15px 16px; font-size:16px; color:#2A2320;">
+          </label>
+          <label style="display:block; margin-bottom:26px;">
+            <span style="display:block; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.18em; color:#8C8073; margin-bottom:8px;">PASSWORD</span>
+            <input type="password" value="{{ suPass }}" onChange="{{ onSuPass }}" placeholder="Make it a good one" style="width:100%; background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:13px; padding:15px 16px; font-size:16px; color:#2A2320;">
+          </label>
+
+          <sc-if value="{{ hasSuError }}">
+            <div style="font-family:'JetBrains Mono', monospace; font-size:12px; color:#B5484B; margin-bottom:16px; letter-spacing:0.04em;">! {{ suError }}</div>
+          </sc-if>
+
+          <button onClick="{{ doSignup }}" style="width:100%; background:#C4562F; color:#F7EEDF; border:none; border-radius:13px; padding:16px; font-size:16px; font-weight:600; cursor:pointer;" style-hover="background:#A5431F;">Create account →</button>
+
+          <div style="font-size:15px; color:#8C8073; margin-top:24px; text-align:center;">Already have one? <a href="#" onClick="{{ goLogin }}" style="font-weight:600;">Log in</a></div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ LOGGED OUT ============ -->
+  <sc-if value="{{ isLoggedout }}">
+    <div data-screen-label="Logged out" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px;">
+      <div style="max-width:460px; text-align:center; animation:popIn .4s ease both;">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.28em; color:#C4562F; margin-bottom:22px;">// SIGNED OFF</div>
+        <div style="width:76px; height:76px; border-radius:50%; background:#C4562F; margin:0 auto 28px; display:flex; align-items:center; justify-content:center; color:#F7EEDF; font-size:34px; font-weight:700;">E</div>
+        <h1 style="font-size:46px; font-weight:700; letter-spacing:-.03em; margin:0 0 12px; line-height:1.02;">You're logged out.</h1>
+        <p style="font-size:17px; color:#8C8073; margin:0 0 34px; line-height:1.5;">Your feed will be right here when you get back. Nothing rushing you.</p>
+        <button onClick="{{ goLogin }}" style="background:#C4562F; color:#F7EEDF; border:none; border-radius:13px; padding:15px 32px; font-size:16px; font-weight:600; cursor:pointer;" style-hover="background:#A5431F;">Log back in →</button>
+        <div style="font-size:15px; color:#8C8073; margin-top:20px;">or <a href="#" onClick="{{ goSignup }}" style="font-weight:600;">create a new account</a></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ APP ============ -->
+  <sc-if value="{{ isApp }}">
+    <div data-screen-label="App">
+      <!-- top bar -->
+      <div style="position:sticky; top:0; z-index:20; background:rgba(242,234,219,.86); backdrop-filter:blur(12px); border-bottom:1px solid #E6DAC6;">
+        <div style="max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:24px;">
+          <div style="font-size:26px; font-weight:700; letter-spacing:-.03em; color:#C4562F;">EMBER</div>
+          <div style="flex:1; max-width:440px; position:relative;">
+            <span style="position:absolute; left:15px; top:50%; transform:translateY(-50%); font-family:'JetBrains Mono', monospace; font-size:13px; color:#B3A896;">⌕</span>
+            <input value="{{ search }}" onChange="{{ onSearch }}" placeholder="Search posts and people" style="width:100%; background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:999px; padding:11px 16px 11px 36px; font-size:14px; color:#2A2320;">
+          </div>
+          <div style="flex:1;"></div>
+          <button onClick="{{ goCompose }}" style="background:#C4562F; color:#F7EEDF; border:none; border-radius:999px; padding:11px 22px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#A5431F;">+ Post</button>
+          <button onClick="{{ goProfile }}" style="width:42px; height:42px; border-radius:50%; border:none; cursor:pointer; background:{{ userColor }}; color:#F7EEDF; font-weight:600; font-size:15px;">{{ userInitials }}</button>
+        </div>
+      </div>
+
+      <div style="max-width:1200px; margin:0 auto; padding:28px 24px; display:grid; grid-template-columns:216px minmax(0,1fr) 296px; gap:28px; align-items:start;">
+
+        <!-- left nav -->
+        <div style="position:sticky; top:96px; display:flex; flex-direction:column; gap:6px;">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="3">
+            <button onClick="{{ n.onClick }}" style="display:flex; align-items:center; gap:13px; width:100%; text-align:left; border:none; cursor:pointer; padding:13px 15px; border-radius:13px; font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:0.15em; background:{{ n.bg }}; color:{{ n.color }}; font-weight:{{ n.weight }};">
+              <span style="width:7px; height:7px; border-radius:50%; background:{{ n.dot }};"></span>
+              {{ n.label }}
+            </button>
+          </sc-for>
+          <div style="height:1px; background:#E6DAC6; margin:14px 4px;"></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:6px 8px;">
+            <div style="width:38px; height:38px; border-radius:50%; background:{{ userColor }}; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:14px;">{{ userInitials }}</div>
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ userName }}</div>
+              <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#8C8073;">{{ userHandle }}</div>
+            </div>
+          </div>
+          <button onClick="{{ doLogout }}" style="display:flex; align-items:center; gap:13px; width:100%; text-align:left; border:1.5px solid #E6DAC6; background:transparent; cursor:pointer; padding:12px 15px; border-radius:13px; font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:0.15em; color:#8C8073; margin-top:6px;" style-hover="border-color:#C4562F;color:#C4562F;">⏻ &nbsp;LOG OUT</button>
+        </div>
+
+        <!-- center -->
+        <div style="min-width:0;">
+
+          <!-- FEED -->
+          <sc-if value="{{ tabFeed }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <!-- inline composer -->
+              <div style="background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:18px; padding:18px; margin-bottom:22px; display:flex; gap:14px;">
+                <div style="width:44px; height:44px; flex-shrink:0; border-radius:50%; background:{{ userColor }}; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px;">{{ userInitials }}</div>
+                <div style="flex:1; min-width:0;">
+                  <textarea value="{{ draft }}" onChange="{{ onDraft }}" rows="2" placeholder="What's on your mind?" style="width:100%; border:none; background:transparent; font-size:17px; color:#2A2320; line-height:1.4; padding:8px 0;"></textarea>
+                  <div style="display:flex; justify-content:flex-end; align-items:center; gap:14px; margin-top:6px;">
+                    <span style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#B3A896;">POSTS TO {{ userHandle }}</span>
+                    <button onClick="{{ publish }}" style="background:#C4562F; color:#F7EEDF; border:none; border-radius:999px; padding:9px 20px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#A5431F;">Share</button>
+                  </div>
+                </div>
+              </div>
+
+              <sc-for list="{{ feedPosts }}" as="p" hint-placeholder-count="4">
+                <div style="background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:18px; padding:20px 22px; margin-bottom:18px;">
+                  <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                    <div style="width:44px; height:44px; border-radius:50%; background:{{ p.color }}; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px; flex-shrink:0;">{{ p.initials }}</div>
+                    <div style="min-width:0;">
+                      <div style="font-weight:600; font-size:15.5px;">{{ p.author }}</div>
+                      <div style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#8C8073;">{{ p.handle }} · {{ p.time }}</div>
+                    </div>
+                  </div>
+                  <div style="font-size:17px; line-height:1.5; color:#33291F; text-wrap:pretty;">{{ p.text }}</div>
+                  <sc-if value="{{ p.hasImage }}">
+                    <div style="margin-top:14px; height:230px; border-radius:14px; border:1px solid #E6DAC6; background-image:repeating-linear-gradient(135deg,#EFE4D2 0 12px,#F4EBDB 12px 24px); display:flex; align-items:center; justify-content:center;">
+                      <span style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.18em; color:#A79A87;">[ {{ p.imageLabel }} ]</span>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex; align-items:center; gap:26px; margin-top:16px; padding-top:14px; border-top:1px solid #EFE4D2;">
+                    <button onClick="{{ p.onLike }}" style="display:flex; align-items:center; gap:8px; border:none; background:transparent; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:13px; color:{{ p.heartColor }};">
+                      <span style="font-size:18px; line-height:1;">{{ p.heartGlyph }}</span> {{ p.likes }}
+                    </button>
+                    <div style="display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono', monospace; font-size:13px; color:#8C8073;">
+                      <span style="font-size:15px;">◌</span> {{ p.comments }}
+                    </div>
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:13px; color:#8C8073; cursor:pointer;">↗ SHARE</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- COMPOSE -->
+          <sc-if value="{{ tabCompose }}">
+            <div style="background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:18px; padding:26px;">
+              <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.24em; color:#C4562F; margin-bottom:16px;">// NEW POST</div>
+              <div style="display:flex; gap:14px;">
+                <div style="width:48px; height:48px; flex-shrink:0; border-radius:50%; background:{{ userColor }}; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:16px;">{{ userInitials }}</div>
+                <div style="flex:1;">
+                  <div style="font-weight:600; font-size:16px;">{{ userName }}</div>
+                  <div style="font-family:'JetBrains Mono', monospace; font-size:12px; color:#8C8073; margin-bottom:12px;">{{ userHandle }}</div>
+                  <textarea value="{{ draft }}" onChange="{{ onDraft }}" rows="6" placeholder="Say something worth showing up for…" style="width:100%; border:1.5px solid #E6DAC6; border-radius:13px; background:#F2EADB; font-size:18px; color:#2A2320; line-height:1.5; padding:16px;"></textarea>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                    <button onClick="{{ goFeed }}" style="border:1.5px solid #E6DAC6; background:transparent; border-radius:999px; padding:11px 22px; font-size:14px; font-weight:600; cursor:pointer; color:#8C8073;" style-hover="border-color:#2A2320;color:#2A2320;">Cancel</button>
+                    <button onClick="{{ publish }}" style="background:#C4562F; color:#F7EEDF; border:none; border-radius:999px; padding:12px 30px; font-size:15px; font-weight:600; cursor:pointer;" style-hover="background:#A5431F;">Publish →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- PROFILE -->
+          <sc-if value="{{ tabProfile }}">
+            <div>
+              <div style="background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:18px; overflow:hidden; margin-bottom:22px;">
+                <div style="height:120px; background-image:repeating-linear-gradient(135deg,#C4562F 0 16px,#B84E29 16px 32px);"></div>
+                <div style="padding:0 24px 24px;">
+                  <div style="width:88px; height:88px; border-radius:50%; background:{{ userColor }}; border:4px solid #FBF7EF; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:32px; margin-top:-44px;">{{ userInitials }}</div>
+                  <div style="font-size:28px; font-weight:700; letter-spacing:-.02em; margin-top:12px;">{{ userName }}</div>
+                  <div style="font-family:'JetBrains Mono', monospace; font-size:13px; color:#8C8073;">{{ userHandle }}</div>
+                  <div style="display:flex; gap:28px; margin-top:16px;">
+                    <div><span style="font-weight:700; font-size:18px;">{{ myPostCount }}</span> <span style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:#8C8073;">POSTS</span></div>
+                    <div><span style="font-weight:700; font-size:18px;">184</span> <span style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:#8C8073;">FRIENDS</span></div>
+                    <div><span style="font-weight:700; font-size:18px;">92</span> <span style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:#8C8073;">FOLLOWING</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.2em; color:#8C8073; margin:0 4px 16px;">// YOUR POSTS</div>
+
+              <sc-if value="{{ hasMyPosts }}">
+                <sc-for list="{{ myPosts }}" as="p" hint-placeholder-count="1">
+                  <div style="background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:18px; padding:20px 22px; margin-bottom:18px;">
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                      <div style="width:44px; height:44px; border-radius:50%; background:{{ p.color }}; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px;">{{ p.initials }}</div>
+                      <div>
+                        <div style="font-weight:600; font-size:15.5px;">{{ p.author }}</div>
+                        <div style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#8C8073;">{{ p.handle }} · {{ p.time }}</div>
+                      </div>
+                    </div>
+                    <div style="font-size:17px; line-height:1.5; color:#33291F;">{{ p.text }}</div>
+                    <div style="display:flex; align-items:center; gap:26px; margin-top:16px; padding-top:14px; border-top:1px solid #EFE4D2;">
+                      <button onClick="{{ p.onLike }}" style="display:flex; align-items:center; gap:8px; border:none; background:transparent; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:13px; color:{{ p.heartColor }};">
+                        <span style="font-size:18px; line-height:1;">{{ p.heartGlyph }}</span> {{ p.likes }}
+                      </button>
+                      <div style="font-family:'JetBrains Mono', monospace; font-size:13px; color:#8C8073;"><span style="font-size:15px;">◌</span> {{ p.comments }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-if value="{{ noMyPosts }}">
+                <div style="background:#FBF7EF; border:1.5px dashed #E0D3BE; border-radius:18px; padding:44px 24px; text-align:center;">
+                  <div style="font-size:18px; font-weight:600; margin-bottom:6px;">Nothing here yet.</div>
+                  <div style="font-size:15px; color:#8C8073; margin-bottom:20px;">Your posts will live here. Start with a hello.</div>
+                  <button onClick="{{ goCompose }}" style="background:#C4562F; color:#F7EEDF; border:none; border-radius:999px; padding:11px 24px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#A5431F;">Write your first post →</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+        </div>
+
+        <!-- right rail -->
+        <div style="position:sticky; top:96px; display:flex; flex-direction:column; gap:18px;">
+          <div style="background:#FBF7EF; border:1.5px solid #E6DAC6; border-radius:18px; padding:18px;">
+            <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.2em; color:#8C8073; margin-bottom:14px;">PEOPLE YOU MAY KNOW</div>
+            <sc-for list="{{ people }}" as="u" hint-placeholder-count="3">
+              <div style="display:flex; align-items:center; gap:11px; margin-bottom:14px;">
+                <div style="width:40px; height:40px; flex-shrink:0; border-radius:50%; background:{{ u.color }}; color:#F7EEDF; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:14px;">{{ u.initials }}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ u.name }}</div>
+                  <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#8C8073;">{{ u.handle }}</div>
+                </div>
+                <button onClick="{{ u.onFollow }}" style="border:1.5px solid #2A2320; background:{{ u.followBg }}; color:{{ u.followColor }}; border-radius:999px; padding:7px 14px; font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.1em; font-weight:600; cursor:pointer;">{{ u.followLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#C4562F; color:#F7EEDF; border-radius:18px; padding:20px;">
+            <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.2em; opacity:.8; margin-bottom:8px;">// TODAY ON EMBER</div>
+            <div style="font-size:19px; font-weight:600; line-height:1.35;">Quieter feeds, warmer people. That's the whole pitch.</div>
+          </div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.14em; color:#B3A896; text-align:center;">EMBER © 2026</div>
+        </div>
+
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    screen: 'login',
+    tab: 'feed',
+    user: null,
+    loginEmail: '', loginPass: '', loginError: '',
+    suName: '', suEmail: '', suPass: '', suError: '',
+    draft: '', search: '',
+    posts: [
+      { id: 'a1', author: 'Marisol Vega', handle: '@marisol', color: '#7A8B4F', time: '2h', text: 'Started keeping a paper journal again and honestly my brain feels about 40% quieter. Anyone else stepping back from the doomscroll?', likes: 128, liked: false, comments: 24, image: null },
+      { id: 'a2', author: 'Devon Park', handle: '@devon', color: '#D98A3D', time: '4h', text: 'Made it up to the roof for exactly the right six minutes tonight.', likes: 342, liked: true, comments: 51, image: 'SUNSET FROM THE ROOF' },
+      { id: 'a3', author: 'Tomas Ridley', handle: '@tomas', color: '#9C6B4E', time: '6h', text: 'Hot take: group chats peaked at four people. After that it is just a committee.', likes: 891, liked: false, comments: 203, image: null },
+      { id: 'a4', author: 'Nia Okonkwo', handle: '@nia', color: '#B5484B', time: '8h', text: 'First loaf that did not come out like a brick. Small wins. Recipe is in the replies for anyone brave enough.', likes: 210, liked: false, comments: 38, image: 'FRESH SOURDOUGH LOAF' },
+      { id: 'a5', author: 'Sam Iverson', handle: '@sam', color: '#6B8E5A', time: 'yesterday', text: 'Reminder that you can just text someone "thinking of you" with no agenda attached. Try it today.', likes: 1204, liked: true, comments: 87, image: null },
+    ],
+    people: [
+      { name: 'Priya Nair', handle: '@priya', color: '#D98A3D', following: false },
+      { name: 'Marcus Lee', handle: '@marcus', color: '#9C6B4E', following: false },
+      { name: 'June Alvarez', handle: '@june', color: '#7A8B4F', following: true },
+    ],
+  };
+
+  set = (k) => (e) => this.setState({ [k]: e.target.value });
+
+  initials(name) {
+    return (name || 'You').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  }
+
+  doLogin = () => {
+    const { loginEmail, loginPass } = this.state;
+    if (!loginEmail.trim() || !loginPass.trim()) { this.setState({ loginError: 'Enter your email and password to continue.' }); return; }
+    const base = (loginEmail.split('@')[0] || 'you').replace(/[^a-z0-9]/gi, '') || 'you';
+    const name = base.charAt(0).toUpperCase() + base.slice(1);
+    this.setState({ user: { name, handle: '@' + base.toLowerCase(), color: '#C4562F' }, screen: 'app', tab: 'feed', loginError: '', loginPass: '' });
+  };
+
+  doSignup = () => {
+    const { suName, suEmail, suPass } = this.state;
+    if (!suName.trim() || !suEmail.trim() || !suPass.trim()) { this.setState({ suError: 'Fill in all three fields to continue.' }); return; }
+    const handle = '@' + suName.trim().toLowerCase().replace(/\s+/g, '');
+    this.setState({ user: { name: suName.trim(), handle, color: '#6B8E5A' }, screen: 'app', tab: 'feed', suError: '', suPass: '' });
+  };
+
+  doLogout = () => this.setState({ screen: 'loggedout', user: null, search: '', tab: 'feed' });
+  goSignup = (e) => { if (e) e.preventDefault(); this.setState({ screen: 'signup' }); };
+  goLogin = (e) => { if (e) e.preventDefault(); this.setState({ screen: 'login' }); };
+  goTab = (t) => () => this.setState({ tab: t });
+
+  toggleLike = (id) => () => this.setState(s => ({ posts: s.posts.map(p => p.id === id ? { ...p, liked: !p.liked, likes: p.likes + (p.liked ? -1 : 1) } : p) }));
+  toggleFollow = (h) => () => this.setState(s => ({ people: s.people.map(p => p.handle === h ? { ...p, following: !p.following } : p) }));
+
+  publish = () => {
+    const t = this.state.draft.trim();
+    if (!t) return;
+    const u = this.state.user;
+    const np = { id: 'p' + Date.now(), author: u.name, handle: u.handle, color: u.color, time: 'now', text: t, likes: 0, liked: false, comments: 0, image: null };
+    this.setState(s => ({ posts: [np, ...s.posts], draft: '', tab: 'feed' }));
+  };
+
+  vm(p) {
+    return {
+      id: p.id, author: p.author, handle: p.handle, color: p.color, time: p.time,
+      text: p.text, hasImage: !!p.image, imageLabel: p.image || '',
+      initials: this.initials(p.author), likes: p.likes, comments: p.comments,
+      heartGlyph: p.liked ? '\u2665' : '\u2661',
+      heartColor: p.liked ? '#C4562F' : '#8C8073',
+      onLike: this.toggleLike(p.id),
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const u = s.user || { name: '', handle: '', color: '#C4562F' };
+    const q = s.search.trim().toLowerCase();
+    const filtered = s.posts.filter(p => !q || p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q));
+    const myPosts = s.posts.filter(p => p.handle === u.handle).map(p => this.vm(p));
+    const mk = (key, label) => ({
+      key, label, onClick: this.goTab(key),
+      bg: s.tab === key ? '#FBF7EF' : 'transparent',
+      color: s.tab === key ? '#2A2320' : '#8C8073',
+      dot: s.tab === key ? '#C4562F' : '#D8CBB6',
+      weight: s.tab === key ? '600' : '500',
+    });
+    return {
+      isLogin: s.screen === 'login', isSignup: s.screen === 'signup',
+      isLoggedout: s.screen === 'loggedout', isApp: s.screen === 'app',
+      tabFeed: s.tab === 'feed', tabCompose: s.tab === 'compose', tabProfile: s.tab === 'profile',
+      loginEmail: s.loginEmail, loginPass: s.loginPass, loginError: s.loginError, hasLoginError: !!s.loginError,
+      suName: s.suName, suEmail: s.suEmail, suPass: s.suPass, suError: s.suError, hasSuError: !!s.suError,
+      draft: s.draft, search: s.search,
+      onLoginEmail: this.set('loginEmail'), onLoginPass: this.set('loginPass'),
+      onSuName: this.set('suName'), onSuEmail: this.set('suEmail'), onSuPass: this.set('suPass'),
+      onDraft: this.set('draft'), onSearch: this.set('search'),
+      doLogin: this.doLogin, doSignup: this.doSignup, doLogout: this.doLogout,
+      goSignup: this.goSignup, goLogin: this.goLogin,
+      goFeed: this.goTab('feed'), goCompose: this.goTab('compose'), goProfile: this.goTab('profile'),
+      publish: this.publish,
+      userName: u.name, userHandle: u.handle, userColor: u.color, userInitials: this.initials(u.name),
+      feedPosts: filtered.map(p => this.vm(p)),
+      myPosts, hasMyPosts: myPosts.length > 0, noMyPosts: myPosts.length === 0, myPostCount: myPosts.length,
+      navItems: [mk('feed', 'FEED'), mk('compose', 'COMPOSE'), mk('profile', 'PROFILE')],
+      people: s.people.map(p => ({
+        name: p.name, handle: p.handle, color: p.color, initials: this.initials(p.name),
+        followLabel: p.following ? 'FOLLOWING' : 'FOLLOW',
+        followBg: p.following ? 'transparent' : '#2A2320',
+        followColor: p.following ? '#2A2320' : '#F7EEDF',
+        onFollow: this.toggleFollow(p.handle),
+      })),
+    };
+  }
+}
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "Ember";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // A document that owns its print CSS (the doc-page starter injects the
+  // meta at runtime; hand-rolled print designs author it) gets no automatic
+  // page geometry and keeps its forced breaks: strip the injected default
+  // @page — write time cannot see a runtime-injected meta — skip the frame
+  // override below, and skip the fakepage-flattening further down. What
+  // still applies: the print baseline and break-hygiene defaults (no @page
+  // in either; low specificity, so the document's own print CSS wins) and
+  // the break-inside relaxation on >page elements (avoid on those cannot
+  // be honored whoever authored it).
+  var ownsPrint = !!document.querySelector('meta[name="omelette-owns-print" i]');
+  if (ownsPrint) {
+    var dst = document.querySelector('style[data-omelette-print-defaults]');
+    if (dst && dst.textContent) {
+      dst.textContent = dst.textContent.replace(/@page\b[^{}]*\{[^}]*\}/, '');
+    }
+  }
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…} or declared print ownership
+  // via the meta above. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: off unless the page opts in via data-om-multi-frame on the
+  // stop element — the explicit opt-in is what guards against card grids
+  // and pricing tables that match the geometry but aren't separate
+  // canvases. Two ways to name the frames, explicit first:
+  // 1. Descendants marked data-om-frame-export (the social-frames starter
+  //    marks each asset frame; shells/panels around them are presentation,
+  //    so nesting is expected). Document order.
+  // 2. Fallback, no marked descendants: direct children with an authored px
+  //    width AND height (the original geometry heuristic).
+  // Frames may be different sizes (a gallery mixes 1080×1920 stories with
+  // 728×90 banners); data-om-frame-label rides along for export filenames.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var visOk = function (e) {
+      var cs; try { cs = getComputedStyle(e); } catch (err) { return false; }
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed';
+    };
+    // A frame's crop is its VISUAL box — never the scrollHeight-inflated
+    // rect that rectOf computes for page roots. Shadow-DOM hover controls
+    // (image-slot's Replace bar parks 29px below its host) and similar
+    // escaping UI contribute scrollable overflow to the frame, and the
+    // inflated height both squashes the nominal-size resize and drags
+    // content below the frame into the crop. Zoom-independent; bit every
+    // slot-bearing frame.
+    var frameRectOf = function (e) {
+      var r = e.getBoundingClientRect();
+      return { left: r.left + sx, top: r.top + sy, width: r.width, height: r.height };
+    };
+    var pushCand = function (list, e) {
+      if (!visOk(e)) return;
+      var rc = frameRectOf(e);
+      if (rc.width < 2 || rc.height < 2) return;
+      var lbl = e.getAttribute('data-om-frame-label');
+      if (lbl) rc.label = lbl;
+      list.push(rc);
+    };
+    var cands = [];
+    var marked = el.querySelectorAll('[data-om-frame-export]');
+    if (marked.length) {
+      for (var mk = 0; mk < marked.length; mk++) pushCand(cands, marked[mk]);
+    } else {
+      for (var k = 0; k < el.children.length; k++) {
+        var ch = el.children[k];
+        if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+        pushCand(cands, ch);
+      }
+    }
+    if (cands.length >= 2) {
+      return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (!ownsPrint && __m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          // An owns-print doc's forced breaks are intentional sheet
+          // boundaries, never fake-paged simulation — don't strip them.
+          // The break-inside relaxation above still applies: avoid on a
+          // >page element is impossible to honor whoever authored it.
+          if (
+            !ownsPrint &&
+            (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always')
+          ) {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
