@@ -1,0 +1,8 @@
+{
+  "name": "ember-blog-platform",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {
+    "wrangler": "^4.110.0"
+  }
+}

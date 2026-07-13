@@ -19,6 +19,8 @@ const state = {
   searchError: "",
   followerToast: null,
   purchasedFollowers: 0,
+  likeToast: null,
+  purchasedLikes: 0,
   viewingProfile: null,
   activeChat: null,
   typingHandle: null,
@@ -237,7 +239,7 @@ function initials(name) {
 }
 
 function getCurrentUser() {
-  return state.user || { name: "", handle: "", color: "#c4562f", followers: 0 };
+  return state.user || { name: "", handle: "", color: "#c4562f", followers: 0, likes: 0 };
 }
 
 function setState(next) {
@@ -366,6 +368,7 @@ function appScreen() {
         ${rightRail()}
       </div>
       ${state.followerToast ? `<div class="toast">${escapeHtml(state.followerToast)}</div>` : ""}
+      ${state.likeToast ? `<div class="toast">${escapeHtml(state.likeToast)}</div>` : ""}
     </section>
   `;
 }
@@ -564,7 +567,8 @@ function statsForHandle(handle) {
   const hash = hashHandle(handle);
   return {
     followers: 80 + (hash % 4200),
-    following: 30 + ((hash >>> 3) % 500)
+    following: 30 + ((hash >>> 3) % 500),
+    likes: 200 + ((hash >>> 5) % 18000)
   };
 }
 
@@ -579,7 +583,7 @@ function profileView() {
     targetHandle = currentUser.handle;
   }
   const posts = state.posts.filter((post) => post.handle === targetHandle);
-  const stats = isSelf ? { followers: currentUser.followers || 0, following: 92 } : statsForHandle(targetHandle);
+  const stats = isSelf ? { followers: currentUser.followers || 0, following: 92, likes: currentUser.likes || 0 } : statsForHandle(targetHandle);
   return `
     <div class="card profile-card">
       ${!isSelf ? `<button class="chat-back profile-back" type="button" data-action="close-profile" aria-label="Back to your profile">&larr;</button>` : ""}
@@ -592,6 +596,7 @@ function profileView() {
           <div><strong>${posts.length}</strong> <span>POSTS</span></div>
           <div><strong>${stats.followers.toLocaleString()}</strong> <span>FOLLOWERS</span></div>
           <div><strong>${stats.following.toLocaleString()}</strong> <span>FOLLOWING</span></div>
+          <div><strong>${stats.likes.toLocaleString()}</strong> <span>LIKES</span></div>
         </div>
         ${!isSelf ? `<button class="btn btn-primary btn-pill" data-action="open-chat" data-handle="${escapeHtml(profile.handle)}">Message &rarr;</button>` : ""}
       </div>
@@ -615,6 +620,14 @@ const FOLLOWER_PACKS = [
   { id: "legendary", label: "Legendary Pack", followers: 100000, cost: 20000, blurb: "Your mom would be so proud." }
 ];
 
+const LIKE_PACKS = [
+  { id: "starter", label: "Starter Pack", likes: 100, cost: 80, blurb: "A little validation goes a long way." },
+  { id: "popular", label: "Popular Pack", likes: 500, cost: 300, blurb: "Your posts are apparently thriving." },
+  { id: "viral", label: "Viral Pack", likes: 2500, cost: 900, blurb: "Algorithm-approved, probably." },
+  { id: "iconic", label: "Iconic Pack", likes: 15000, cost: 4000, blurb: "Certified heart magnet." },
+  { id: "legendary", label: "Legendary Pack", likes: 150000, cost: 16000, blurb: "Every post, universally adored." }
+];
+
 function shopView() {
   return `
     <div class="card shop-balance">
@@ -625,6 +638,9 @@ function shopView() {
     <div class="rail-title">// Follower packs</div>
     ${FOLLOWER_PACKS.map(followerPackCard).join("")}
     ${state.purchasedFollowers ? `<div class="shop-stat">You've bought ${state.purchasedFollowers.toLocaleString()} followers so far. All of them are probably real.</div>` : ""}
+    <div class="rail-title">// Like packs</div>
+    ${LIKE_PACKS.map(likePackCard).join("")}
+    ${state.purchasedLikes ? `<div class="shop-stat">You've bought ${state.purchasedLikes.toLocaleString()} likes so far. All of them are probably real.</div>` : ""}
   `;
 }
 
@@ -641,6 +657,19 @@ function followerPackCard(pack) {
   `;
 }
 
+function likePackCard(pack) {
+  return `
+    <div class="card pack-card">
+      <div class="pack-info">
+        <div class="post-author">${escapeHtml(pack.label)}</div>
+        <div class="pack-followers">+${pack.likes.toLocaleString()} likes</div>
+        <div class="friend-tagline">${escapeHtml(pack.blurb)}</div>
+      </div>
+      <button class="btn btn-primary btn-pill" data-action="buy-likes" data-id="${pack.id}">&infin; ${pack.cost.toLocaleString()} Sparks</button>
+    </div>
+  `;
+}
+
 function buyFollowers(id) {
   const pack = FOLLOWER_PACKS.find((entry) => entry.id === id);
   if (!pack) return;
@@ -652,6 +681,20 @@ function buyFollowers(id) {
   });
   setTimeout(() => {
     setState({ followerToast: null });
+  }, 3000);
+}
+
+function buyLikes(id) {
+  const pack = LIKE_PACKS.find((entry) => entry.id === id);
+  if (!pack) return;
+  const user = getCurrentUser();
+  setState({
+    user: { ...user, likes: (user.likes || 0) + pack.likes },
+    purchasedLikes: (state.purchasedLikes || 0) + pack.likes,
+    likeToast: `+${pack.likes.toLocaleString()} likes purchased!`
+  });
+  setTimeout(() => {
+    setState({ likeToast: null });
   }, 3000);
 }
 
@@ -1008,7 +1051,7 @@ function doLogin(form) {
   const base = (email.split("@")[0] || "you").replace(/[^a-z0-9]/gi, "") || "you";
   const name = base.charAt(0).toUpperCase() + base.slice(1);
   setState({
-    user: { name, handle: `@${base.toLowerCase()}`, color: "#c4562f", followers: 20 + Math.floor(Math.random() * 60) },
+    user: { name, handle: `@${base.toLowerCase()}`, color: "#c4562f", followers: 20 + Math.floor(Math.random() * 60), likes: 40 + Math.floor(Math.random() * 200) },
     screen: "app",
     tab: "feed",
     loginEmail: email,
@@ -1028,7 +1071,7 @@ function doSignup(form) {
   }
   const handle = `@${name.toLowerCase().replace(/[^a-z0-9]+/g, "") || "you"}`;
   setState({
-    user: { name, handle, color: "#6b8e5a", followers: 20 + Math.floor(Math.random() * 60) },
+    user: { name, handle, color: "#6b8e5a", followers: 20 + Math.floor(Math.random() * 60), likes: 40 + Math.floor(Math.random() * 200) },
     screen: "app",
     tab: "feed",
     suName: name,
@@ -1158,7 +1201,7 @@ function handleClick(event) {
 
   if (action === "go-signup") setState({ screen: "signup" });
   if (action === "go-login") setState({ screen: "login" });
-  if (action === "logout") setState({ screen: "loggedout", user: null, search: "", tab: "feed", activeChat: null, typingHandle: null, chatDraft: "", chats: {}, followerToast: null, purchasedFollowers: 0, viewingProfile: null });
+  if (action === "logout") setState({ screen: "loggedout", user: null, search: "", tab: "feed", activeChat: null, typingHandle: null, chatDraft: "", chats: {}, followerToast: null, purchasedFollowers: 0, likeToast: null, purchasedLikes: 0, viewingProfile: null });
   if (action === "tab-feed") setState({ tab: "feed" });
   if (action === "tab-compose") setState({ tab: "compose" });
   if (action === "tab-profile") setState({ tab: "profile", viewingProfile: null });
@@ -1167,6 +1210,7 @@ function handleClick(event) {
   if (action === "tab-shop") setState({ tab: "shop" });
   if (action === "remove-media") setState({ draftMedia: null, draftMediaError: "" });
   if (action === "buy-followers") buyFollowers(trigger.dataset.id);
+  if (action === "buy-likes") buyLikes(trigger.dataset.id);
   if (action === "view-profile") setState({ tab: "profile", viewingProfile: trigger.dataset.handle });
   if (action === "close-profile") setState({ viewingProfile: null });
   if (action === "open-chat") {

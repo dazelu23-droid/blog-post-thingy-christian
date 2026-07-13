@@ -1,0 +1,9 @@
+node_modules
+.git
+.wrangler
+SKILL.md
+wrangler.jsonc
+package.json
+package-lock.json
+.assetsignore
+blog platform thing
